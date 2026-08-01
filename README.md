@@ -1,9 +1,10 @@
 # QuestDB Sample Datasets
 
-We have curated four sample datasets —8 tables— ready to ingest into QuestDB, together with some business questions,
+We have curated five sample datasets —10 tables— ready to ingest into QuestDB, together with some business questions,
 and the SQL queries to get the answers.
 
-All the datasets except for one (the e-commerce table) contain real data obtained from public data sources.
+All the datasets except for two (the e-commerce and Xiao Liu's team tables) contain real data obtained from public
+data sources.
 
 The datasets are small enough, with the largest containing about 170K rows, so they should be very fast to ingest even
 in smaller machines.
@@ -64,6 +65,21 @@ category.
 Single table. 5475 rows.
 
 [Info and ingestion instructions](./ecommerce_stats/README.md)
+
+---
+
+## Xiao Liu's Team dataset (小刘团队, engineering activity)
+
+A synthetic year (2024) in the life of a small software engineering team, **小刘团队 / "Xiao Liu's Team"**. Two tables
+that overlap on the `member` column, so they can be explored individually or joined together:
+
+* `xiaoliu_team_members`: 8 rows with the team roster (a small dimension table).
+* `xiaoliu_team_activity`: ~1.9K rows with one daily activity record (commits, reviews, story points, hours…) per
+  member per working day.
+
+A good candidate to try `SAMPLE BY`, `LATEST ON`, window functions and `JOIN`s, or to plot team velocity on a chart.
+
+[Info and ingestion instructions](./xiaoliu_team/README.md)
 
 ---
 
