@@ -29,6 +29,9 @@ using `AS OF` joins:
 
 [Info and ingestion instructions](./finance/README.md)
 
+Want a guided, time-ordered tour of the nine NASDAQ stocks — from tick-by-tick trades up to six years of daily
+bars, then stitched together? See the [stock trading timeline](./finance/stock_trading_timeline.sql).
+
 ---
 
 ## Gitlog dataset (logs/activity)
