@@ -166,3 +166,33 @@ The table can be now ingested via:
 Find [here](./nasdaq_open_close_sample_queries.sql) some SQL answers to these questions.
 
 
+---
+
+## Stock trading timeline (guided queries)
+
+`nasdaq_trades` and `nasdaq_open_close` cover the same nine stocks (`TSLA`, `NVDA`, `AMD`, `AVGO`, `AMZN`,
+`META`, `GOOGL`, `AAPL`, `MSFT`) at two zoom levels that meet on `2023-09-05`:
+
+* **Intraday** — one hour of tick-by-tick trades starting `2023-09-05T16:00:00Z` (`nasdaq_trades`).
+* **Daily** — six years of Open/High/Low/Close bars, `2017-09-05` to `2023-09-05` (`nasdaq_open_close`).
+
+[`stock_trading_timeline.sql`](./stock_trading_timeline.sql) walks both levels as a single, time-ordered story
+you can run top-to-bottom against QuestDB, then stitches them together at the end. It is a guided tour of the
+time-series features that make this dataset fun: `SAMPLE BY` candles, window functions, `LATEST ON`, and
+`ASOF JOIN`.
+
+### What the timeline covers
+
+* **Part 1 — Intraday** (`nasdaq_trades`): the per-minute trade heartbeat; 1-minute OHLC candles per stock;
+  the session's opening vs. closing print and its one-hour return; a cumulative return path per stock via a
+  window function; a cross-asset `ASOF JOIN` against `btc_trades`; and the closing snapshot per stock with
+  `LATEST ON`.
+* **Part 2 — Daily** (`nasdaq_open_close`): the raw daily line per ticker; day-over-day change with
+  `LT JOIN`; a rebased "indexed to 100" cumulative-return line; monthly and yearly candles with `SAMPLE BY`;
+  a running all-time-high timeline flagging record days; and 20-/50-day moving averages.
+* **Part 3 — Bridge**: an `ASOF JOIN` that attaches every intraday tick to that stock's most recent daily bar,
+  linking the six-year history to the final trading hour.
+
+Load the two tables as described above, then run the queries in `stock_trading_timeline.sql`.
+
+
